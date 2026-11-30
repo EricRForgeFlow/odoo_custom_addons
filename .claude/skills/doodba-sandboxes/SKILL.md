@@ -78,7 +78,7 @@ Run invoke from inside the sandbox folder.
 invoke start | stop | restart | logs
 invoke install --modules=a,b                       # installs only; skips installed modules
 docker compose run --rm odoo odoo -u a --stop-after-init   # update an installed module
-invoke test --modules=a                            # tests, including tours/HttpCase
+docker compose stop odoo && invoke test --modules=a && invoke start   # tests, incl. tours/HttpCase
 invoke test --modules=a --mode=init                # tests on a fresh install
 invoke resetdb --modules=a                         # DESTROYS and recreates the devel DB
 ```
@@ -133,6 +133,12 @@ The sandboxes are git repos with no commits, so the diff shows exactly what chan
 
 ## Things that will bite
 
+- **Stop Odoo before `invoke test`.** The `odoo` service runs with
+  `network_mode: service:gatekeeper`, so the test container shares the network of the
+  running server. HttpCase browsers then reach the running server on `127.0.0.1:8069`, which
+  can't see the test's uncommitted data, and every tour/HttpCase fails as if its records
+  were missing. Run `docker compose stop odoo` first (`invoke install` already stops it),
+  then `invoke start` afterwards.
 - **A mount serves whatever branch is checked out.** If `odoo_custom_addons` is on `master`
   and the module only exists on a feature branch, the folder holds at most stale
   `__pycache__` and Odoo can't find the module. Check the branch before debugging Odoo itself.
