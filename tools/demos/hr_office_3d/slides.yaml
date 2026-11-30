@@ -1,0 +1,75 @@
+# The slides of the Office 3D Map video.
+#   uv run --no-project --with pyyaml python ../../forgeflow_reveal/deck.py slides.yaml deck/
+# The flow (flow.py) records slides `intro` before the live demo and `outro` after it.
+title: "Office 3D Map: who sits where, in Odoo"
+video:
+  intro: [cover, why, how, live]
+  outro: [summary, end]
+slides:
+  - id: cover
+    kind: cover
+    title: Office 3D Map
+    subtitle: "Who sits where, drawn in 3D inside Odoo Employees"
+    say: >-
+      Office 3D Map draws your office in 3D, right inside the Employees app of Odoo,
+      and shows who sits at each desk.
+
+  - id: why
+    kind: cards
+    title: "Where does everyone sit?"
+    cards:
+      - ["New colleagues", "Find people on their first day", "1"]
+      - ["Hybrid work", "See who is in the office today", "2"]
+      - ["Moving desks", "Rearrange the floor in seconds", "3"]
+      - ["Kept in Odoo", "Next to the employee records", "4"]
+    footer: "The seating plan stops being a forgotten drawing on a shared drive."
+    say:
+      - "Every office has a seating plan. Usually, it is a drawing nobody updates."
+      - "New colleagues need it to find people on their first day."
+      - "With hybrid work, you also want to know who is actually in today."
+      - "Teams move, and desks move with them."
+      - "So the plan belongs in Odoo, next to the employees themselves."
+
+  - id: how
+    kind: flow
+    title: How it works
+    steps:
+      - ["Office", "A work location with a floor size"]
+      - ["Desks and walls", "Placed on the floor, in metres"]
+      - ["Employees", "One desk each, with their presence"]
+      - ["3D view", "Orbit, search, drag and drop"]
+    footer: "Built with three.js, depending only on the Employees app."
+    say:
+      - "Here is how it works."
+      - "An office is a work location of Odoo, with the size of its floor."
+      - "Desks and walls are placed on that floor, in metres."
+      - "Each desk can have one employee, shown with their presence."
+      - "And the 3D view lets anyone look around, and HR rearrange it with the mouse."
+
+  - id: live
+    kind: section
+    number: 1
+    title: Live in Odoo
+    subtitle: "Look around, find someone, move a desk"
+    say: "Let's see it live."
+
+  - id: summary
+    kind: summary
+    title: In summary
+    points:
+      - "The office in 3D, inside the Employees app"
+      - "Avatars, names and presence on every seat"
+      - "Search a colleague and fly to their desk"
+      - "Drag, rotate and assign desks, saved at once"
+    say:
+      - "To sum up."
+      - "Your office, in 3D, inside the Employees app."
+      - "Every seat shows who sits there, and whether they are in."
+      - "Anyone can search a colleague and fly straight to their desk."
+      - "And HR rearranges the floor with the mouse, saved as they go."
+
+  - id: end
+    kind: cover
+    title: Thank you
+    subtitle: "Office 3D Map · ForgeFlow"
+    say: "Thank you for watching."
