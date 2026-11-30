@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="hr_office_3d.Office3D">
+        <div class="o_office_3d d-flex flex-column h-100">
+            <div class="o_office_3d_toolbar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom bg-view">
+                <select t-if="this.state.offices.length > 1" class="o_office_3d_office form-select w-auto"
+                        t-on-change="(ev) => this.onOfficeChange(ev)">
+                    <option t-foreach="this.state.offices" t-as="office" t-key="office.id"
+                            t-att-value="office.id" t-att-selected="office.id === this.state.office?.id"
+                            t-out="office.name"/>
+                </select>
+                <h5 t-elif="this.state.office" class="m-0" t-out="this.state.office.name"/>
+                <div t-if="this.state.office" class="o_office_3d_search position-relative">
+                    <input type="search" class="form-control" placeholder="Find an employee…"
+                           t-att-value="this.state.search"
+                           t-on-input="(ev) => this.onSearchInput(ev)"
+                           t-on-keydown="(ev) => this.onSearchKeydown(ev)"/>
+                    <div t-if="this.searchResults.length" class="dropdown-menu show w-100">
+                        <button t-foreach="this.searchResults" t-as="desk" t-key="desk.id"
+                                class="dropdown-item o_office_3d_search_result"
+                                t-on-click="() => this.focusDesk(desk)">
+                            <t t-out="desk.employee.name"/>
+                            <small class="text-muted ms-1" t-out="desk.name"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_office_3d_legend d-none d-md-flex align-items-center gap-3 ms-2 small text-muted">
+                    <span><span class="o_office_3d_dot o_presence_present"/> Present</span>
+                    <span><span class="o_office_3d_dot o_presence_absent"/> Absent</span>
+                    <span><span class="o_office_3d_dot o_presence_out_of_working_hour"/> Off-hours</span>
+                </div>
+                <div class="ms-auto d-flex align-items-center gap-2" t-if="this.state.office?.can_edit">
+                    <t t-if="this.state.editMode">
+                        <button class="btn btn-secondary o_office_3d_add" t-on-click="() => this.addDesk()">
+                            <i class="oi me-1" data-icon="add"/>Add desk
+                        </button>
+                        <button class="btn btn-secondary o_office_3d_add_wall" t-on-click="() => this.addWall()">
+                            <i class="oi me-1" data-icon="add"/>Add wall
+                        </button>
+                        <t t-if="this.selectedDesk">
+                            <select class="form-select w-auto o_office_3d_assign"
+                                    t-on-change="(ev) => this.onAssignEmployee(ev)">
+                                <option value="">No one</option>
+                                <option t-foreach="this.state.employees" t-as="employee" t-key="employee.id"
+                                        t-att-value="employee.id"
+                                        t-att-selected="employee.id === this.selectedDesk.employee?.id"
+                                        t-out="employee.name"/>
+                            </select>
+                            <button class="btn btn-secondary" title="Rotate left (Q)"
+                                    t-on-click="() => this.rotateSelected(-15)">
+                                <i class="oi o_office_3d_mirror" data-icon="rotate_right"/>
+                            </button>
+                            <button class="btn btn-secondary" title="Rotate right (E)"
+                                    t-on-click="() => this.rotateSelected(15)">
+                                <i class="oi" data-icon="rotate_right"/>
+                            </button>
+                        </t>
+                        <button t-if="this.state.selected" class="btn btn-danger o_office_3d_delete"
+                                t-att-title="this.selectedWall ? 'Delete wall (Del)' : 'Delete desk (Del)'"
+                                t-on-click="() => this.deleteSelected()">
+                            <i class="oi" data-icon="delete"/>
+                        </button>
+                    </t>
+                    <button class="btn o_office_3d_edit"
+                            t-att-class="this.state.editMode ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.toggleEditMode()">
+                        <i class="oi me-1" t-att-data-icon="this.state.editMode ? 'check' : 'edit'"/>
+                        <t t-out="this.state.editMode ? 'Done' : 'Edit layout'"/>
+                    </button>
+                </div>
+            </div>
+            <div t-if="this.state.office" class="o_office_3d_viewport position-relative flex-grow-1 overflow-hidden"
+                 t-att-class="{ 'o_office_3d_editing': this.state.editMode }">
+                <div class="o_office_3d_canvas" t-ref="this.viewportRef"/>
+                <div class="o_office_3d_labels" t-ref="this.labelsRef">
+                    <div t-foreach="this.seatedDesks" t-as="desk" t-key="desk.id"
+                         class="o_office_3d_label" t-att-data-desk-id="desk.id"
+                         t-att-class="{ 'o_office_3d_label_focused': desk.id === this.state.focusedDeskId }"
+                         t-on-click="() => this.state.editMode ? this.select('desk', desk.id) : this.openEmployee(desk.employee.id)">
+                        <img class="o_office_3d_avatar" t-att-src="'/web/image/hr.employee.public/' + desk.employee.id + '/avatar_128'" alt=""/>
+                        <span class="o_office_3d_dot" t-att-class="'o_presence_' + desk.employee.presence"/>
+                        <span class="o_office_3d_name" t-out="desk.employee.name"/>
+                    </div>
+                </div>
+                <div t-if="!this.desks.length and !this.state.webglError" class="o_office_3d_empty position-absolute top-50 start-50 translate-middle alert alert-info">
+                    This office has no desks yet.
+                    <t t-if="this.state.office.can_edit">Click <b>Edit layout</b>, then <b>Add desk</b>.</t>
+                </div>
+                <div t-if="this.state.webglError" class="position-absolute top-50 start-50 translate-middle alert alert-warning">
+                    Your browser can't display 3D (WebGL is not available).
+                </div>
+                <div class="o_office_3d_hint position-absolute bottom-0 start-0 m-2 small">
+                    <t t-if="this.state.editMode">Drag a desk or a wall to move it · drag the blue dots to stretch a wall · Q / E to rotate a desk · right-drag to pan</t>
+                    <t t-else="">Drag to rotate · right-drag or shift-drag to pan · scroll to zoom · click a seat to open the employee</t>
+                </div>
+            </div>
+            <div t-else="" class="o_view_nocontent">
+                <div class="o_nocontent_help">
+                    <p class="o_view_nocontent_smiling_face">No office yet</p>
+                    <p>Create a work location of type Office and lay out its desks in Employees › Configuration › Offices (3D).</p>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

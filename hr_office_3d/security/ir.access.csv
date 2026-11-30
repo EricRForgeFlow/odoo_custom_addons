@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_office_desk_user,hr.office.desk user,hr.office.desk,base.group_user,r,
+access_hr_office_desk_officer,hr.office.desk officer,hr.office.desk,hr.group_hr_user,crud,
+hr_office_desk_company_rule,Office desk multi-company,hr.office.desk,,crud,"[('company_id', 'in', company_ids)]"
+access_hr_office_wall_user,hr.office.wall user,hr.office.wall,base.group_user,r,
+access_hr_office_wall_officer,hr.office.wall officer,hr.office.wall,hr.group_hr_user,crud,
+hr_office_wall_company_rule,Office wall multi-company,hr.office.wall,,crud,"[('company_id', 'in', company_ids)]"

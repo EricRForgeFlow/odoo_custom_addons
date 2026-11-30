@@ -1,0 +1,103 @@
+.o_office_3d {
+    .o_office_3d_search {
+        width: 16rem;
+    }
+
+    .o_office_3d_viewport {
+        isolation: isolate;
+    }
+
+    .o_office_3d_canvas,
+    .o_office_3d_labels {
+        position: absolute;
+        inset: 0;
+    }
+
+    .o_office_3d_canvas canvas {
+        display: block;
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .o_office_3d_editing .o_office_3d_canvas canvas {
+        cursor: move;
+    }
+
+    .o_office_3d_labels {
+        pointer-events: none;
+    }
+
+    .o_office_3d_label {
+        transform-origin: 50% 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.15rem 0.5rem 0.15rem 0.15rem;
+        border-radius: 1rem;
+        background: var(--body-bg);
+        color: var(--body-color);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        font-size: 0.75rem;
+        white-space: nowrap;
+        cursor: pointer;
+        pointer-events: auto;
+        will-change: transform;
+
+        &:hover {
+            background: var(--body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+    }
+
+    .o_office_3d_label_focused {
+        outline: 2px solid var(--primary);
+        animation: o_office_3d_pulse 0.8s ease-in-out 3;
+    }
+
+    .o_office_3d_avatar {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .o_office_3d_dot {
+        display: inline-block;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: #d5d8dc;
+    }
+
+    .o_presence_present {
+        background: #2fa36b;
+    }
+
+    .o_presence_absent {
+        background: #e6a23c;
+    }
+
+    .o_presence_out_of_working_hour {
+        background: #9aa0a6;
+    }
+
+    .o_office_3d_mirror {
+        transform: scaleX(-1);
+    }
+
+    .o_office_3d_hint {
+        pointer-events: none;
+        color: #5f6368;
+        text-shadow: 0 0 3px #fff;
+    }
+}
+
+@keyframes o_office_3d_pulse {
+    50% {
+        outline-offset: 4px;
+        outline-color: transparent;
+    }
+}

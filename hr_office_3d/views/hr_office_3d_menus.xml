@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_hr_office_3d_map"
+        name="Office Map"
+        action="action_office_3d_map"
+        parent="hr.menu_hr_root"
+        groups="base.group_user"
+        sequence="90"/>
+
+    <menuitem
+        id="menu_hr_office_3d_offices"
+        action="hr_work_location_action_office_3d"
+        parent="hr.menu_config_employee"
+        sequence="6"/>
+</odoo>
